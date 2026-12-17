@@ -17,7 +17,7 @@ import (
 var (
 	Version        = "1.0.0"
 	ReleaseURL     = "https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowser-1.0.0-win64.zip"
-	ExpectedSHA256 = ""
+	ExpectedSHA256 = "32011702b6a260531ba53b2d549d4152f66293bede85a60fd5825cea2e94a681"
 )
 
 type App struct {

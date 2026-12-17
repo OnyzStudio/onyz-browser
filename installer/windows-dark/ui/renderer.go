@@ -240,7 +240,7 @@ func (r *Renderer) drawFooter(dst *image.RGBA, st *State, s float64) {
 	hLine(dst, pad, int(math.Round(y*s)), dst.Bounds().Dx()-2*pad, max(1, int(math.Round(s))), color.NRGBA{32, 36, 48, 180})
 
 	f := r.fonts.face(FontRegular, 10.5*s)
-	drawText(dst, f, 26*s, (y+12)*s, colTextMuted, "Brave Core 1.103 · Chromium 160 · MPL-2.0 Open Source")
+	drawText(dst, f, 26*s, (y+12)*s, colTextMuted, "Onyz Desktop · Chromium Engine · MPL-2.0 Open Source")
 
 	// Step dots (0=Welcome, 1=Customize, 2=Installing/Complete)
 	active := 0

@@ -8,7 +8,7 @@ mkdir -p "$OUT_DIR"
 
 VERSION="${VERSION:-1.0.0}"
 RELEASE_URL="${RELEASE_URL:-https://github.com/OnyzStudio/onyz-browser/releases/download/v${VERSION}/OnyzBrowser-${VERSION}-win64.zip}"
-EXPECTED_SHA256="${EXPECTED_SHA256:-}"
+EXPECTED_SHA256="${EXPECTED_SHA256:-32011702b6a260531ba53b2d549d4152f66293bede85a60fd5825cea2e94a681}"
 
 cd "$DIR"
 
