@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06070b" />
+    <title>Onyz Browser — Private, Obsidian-Dark Browsing for Windows</title>
+    <meta
+      name="description"
+      content="Onyz Browser is a fast, private, obsidian-dark Chromium desktop browser for Windows (Desktop Edition via Electron 45 / Chromium 156 with EasyList & EasyPrivacy Shields, plus the full Brave Core v1.103.48 fork and native dark installer)."
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+    <link rel="icon" href="./assets/favicon.ico" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Subtle ambient atmosphere -->
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="glow glow-ember"></div>
+      <div class="glow glow-violet"></div>
+      <div class="grid-mask"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-lockup" aria-label="Onyz Browser Home">
+          <img src="./assets/onyz-logo-64.png" alt="Onyz Browser logo" width="30" height="30" class="brand-icon" />
+          <span class="brand-wordmark">ONYZ</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#installer">Dark Installer</a>
+          <a href="#source">Build Pipeline</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/OnyzStudio/onyz-browser" target="_blank" rel="noopener noreferrer" class="nav-gh">
+            <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.48c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowserSetup.exe"
+            class="btn btn-primary btn-sm"
+            data-download-trigger="installer"
+            data-asset="OnyzBrowserSetup.exe"
+          >
+            <svg class="icon-win" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M1 2.5 7.4 1.6v6H1v-5.1Zm7.6-1.1L15 .5v7.1H8.6V1.4ZM1 8.8h6.4v6L1 13.9V8.8Zm7.6 0H15v7.1l-6.4-.9V8.8Z" />
+            </svg>
+            <span>Download</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <a href="#features">Features</a>
+        <a href="#installer">Dark Installer</a>
+        <a href="#source">Build Pipeline</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/OnyzStudio/onyz-browser" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a
+          href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowserSetup.exe"
+          class="btn btn-primary"
+          data-download-trigger="installer"
+          data-asset="OnyzBrowserSetup.exe"
+        >
+          Download for Windows (x64)
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <a
+            href="https://github.com/OnyzStudio/onyz-browser/releases/tag/v1.0.0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="release-pill reveal"
+            id="releasePill"
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-ver" id="releasePillVer">v1.0.0</span>
+            <span class="pill-sep" aria-hidden="true">·</span>
+            <span><span class="hide-sm">Live on GitHub · </span>Onyz Desktop (Chromium 156) &amp; Brave Core Fork</span>
+            <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 3.5 10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+
+          <h1 class="hero-title reveal">
+            Browse in the dark.<br />
+            Leave <span class="text-gradient">zero trace.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            An obsidian-dark Chromium desktop browser with real EasyList &amp; EasyPrivacy ad blocking — ready to install
+            on Windows&nbsp;10/11 via a native dark-mode setup, alongside the full rebranded Brave&nbsp;Core fork in the same repo.
+          </p>
+
+          <div class="hero-cta reveal">
+            <a
+              href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowserSetup.exe"
+              class="btn btn-primary btn-lg"
+              data-download-trigger="installer"
+              data-asset="OnyzBrowserSetup.exe"
+            >
+              <svg class="icon-win" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M1 2.5 7.4 1.6v6H1v-5.1Zm7.6-1.1L15 .5v7.1H8.6V1.4ZM1 8.8h6.4v6L1 13.9V8.8Zm7.6 0H15v7.1l-6.4-.9V8.8Z" />
+              </svg>
+              <span>Download for Windows</span>
+            </a>
+            <a
+              href="https://github.com/OnyzStudio/onyz-browser"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-lg"
+            >
+              <svg class="icon-win" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.48c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z" />
+              </svg>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+
+          <p class="hero-meta reveal">
+            <span>Windows 10 / 11 · 64-bit (x64)</span>
+            <span aria-hidden="true">·</span>
+            <span>6.93 MB setup · 151.37 MB browser</span>
+            <span aria-hidden="true">·</span>
+            <span>No admin required</span>
+            <span aria-hidden="true">·</span>
+            <span>MPL-2.0</span>
+          </p>
+
+          <!-- Interactive Onyz Browser Preview Window -->
+          <div class="browser-stage reveal" id="browserStage">
+            <div class="browser-glow" aria-hidden="true"></div>
+            <div class="browser-window" role="region" aria-label="Interactive Onyz Browser interface preview">
+              <!-- Top tab strip -->
+              <div class="bw-chrome">
+                <div class="bw-tabs" role="tablist" aria-label="Browser preview tabs">
+                  <button class="bw-tab is-active" type="button" role="tab" aria-selected="true" data-tab="newtab">
+                    <img src="./assets/onyz-logo-64.png" alt="" width="15" height="15" />
+                    <span>New Tab</span>
+                  </button>
+                  <button class="bw-tab" type="button" role="tab" aria-selected="false" data-tab="shields">
+                    <svg class="tab-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M8 1.5 2.5 3.8v3.9c0 3.4 2.3 6 5.5 6.8 3.2-.8 5.5-3.4 5.5-6.8V3.8L8 1.5Z" />
+                    </svg>
+                    <span>Onyz Shields</span>
+                  </button>
+                  <button class="bw-tab" type="button" role="tab" aria-selected="false" data-tab="about">
+                    <svg class="tab-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6" />
+                      <path d="M8 7v4M8 5h.01" stroke-linecap="round" />
+                    </svg>
+                    <span>About Onyz</span>
+                  </button>
+                </div>
+
+                <div class="bw-win-controls" aria-hidden="true">
+                  <span class="wc-btn wc-min"></span>
+                  <span class="wc-btn wc-max"></span>
+                  <span class="wc-btn wc-close"></span>
+                </div>
+              </div>
+
+              <!-- Address bar -->
+              <div class="bw-toolbar">
+                <div class="bw-nav-btns" aria-hidden="true">
+                  <span class="nav-glyph">←</span>
+                  <span class="nav-glyph is-dim">→</span>
+                  <span class="nav-glyph">↻</span>
+                </div>
+
+                <div class="bw-omnibox">
+                  <svg class="lock-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3.5" y="7" width="9" height="6.5" rx="1.6" />
+                    <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+                  </svg>
+                  <span class="bw-url" id="bwUrl">onyz://newtab</span>
+                  <span class="bw-preview-tag">UI Preview</span>
+                </div>
+
+                <button class="shields-chip is-up" id="shieldsToggle" type="button" aria-pressed="true" title="Toggle Onyz Shields preview">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M8 1.6 2.8 3.8v3.7c0 3.2 2.2 5.7 5.2 6.5 3-.8 5.2-3.3 5.2-6.5V3.8L8 1.6Z" />
+                  </svg>
+                  <span id="shieldsChipLabel">Shields UP</span>
+                  <span class="shields-count" id="shieldsCount">1,428</span>
+                </button>
+              </div>
+
+              <!-- Viewport panes -->
+              <div class="bw-viewport">
+                <!-- Pane 1: New Tab -->
+                <div class="bw-pane is-active" data-pane="newtab">
+                  <div class="ntp-wrap">
+                    <div class="ntp-top">
+                      <div class="ntp-stats" id="ntpStats">
+                        <div class="ntp-stat">
+                          <span class="ntp-num text-gradient" id="statBlocked">1,428</span>
+                          <span class="ntp-lbl">Trackers blocked</span>
+                        </div>
+                        <div class="ntp-stat">
+                          <span class="ntp-num">48.6 MB</span>
+                          <span class="ntp-lbl">Bandwidth saved</span>
+                        </div>
+                        <div class="ntp-stat">
+                          <span class="ntp-num">72 sec</span>
+                          <span class="ntp-lbl">Est. time saved</span>
+                        </div>
+                      </div>
+                      <div class="ntp-clock" id="ntpClock">09:42</div>
+                    </div>
+
+                    <div class="ntp-center">
+                      <div class="ntp-brand">
+                        <img src="./assets/onyz-logo-192.png" alt="Onyz emblem" width="68" height="68" />
+                        <span>ONYZ</span>
+                      </div>
+
+                      <form class="ntp-search" id="ntpSearchForm">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                          <circle cx="8" cy="8" r="5.5" />
+                          <path d="m12.2 12.2 3.3 3.3" stroke-linecap="round" />
+                        </svg>
+                        <input
+                          type="text"
+                          id="ntpSearchInput"
+                          placeholder="Search the web privately or enter address..."
+                          autocomplete="off"
+                          aria-label="Preview search input"
+                        />
+                        <kbd>Enter</kbd>
+                      </form>
+                      <p class="ntp-search-note" id="ntpSearchNote" aria-live="polite"></p>
+
+                      <div class="ntp-dials">
+                        <a href="https://github.com/OnyzStudio/onyz-browser" target="_blank" rel="noopener noreferrer" class="dial-card">
+                          <span class="dial-icon">GH</span>
+                          <span>Repository</span>
+                        </a>
+                        <a href="#installer" class="dial-card">
+                          <span class="dial-icon">IN</span>
+                          <span>Installer</span>
+                        </a>
+                        <a href="#features" class="dial-card">
+                          <span class="dial-icon">SH</span>
+                          <span>Shields</span>
+                        </a>
+                        <a href="https://github.com/OnyzStudio/onyz-browser/releases" target="_blank" rel="noopener noreferrer" class="dial-card">
+                          <span class="dial-icon">DL</span>
+                          <span>Releases</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 2: Onyz Shields -->
+                <div class="bw-pane" data-pane="shields">
+                  <div class="shields-panel">
+                    <div class="sp-head">
+                      <img src="./assets/onyz-logo-64.png" alt="" width="40" height="40" />
+                      <div>
+                        <h3>Onyz Shields</h3>
+                        <p id="spStatusText">Aggressive protection is active for all browsing sessions.</p>
+                      </div>
+                    </div>
+
+                    <div class="sp-grid">
+                      <label class="sp-row">
+                        <div>
+                          <strong>Trackers &amp; ads blocking</strong>
+                          <span>Blocks third-party ad networks and beacons via EasyList &amp; EasyPrivacy (Rust engine in C++ fork).</span>
+                        </div>
+                        <input type="checkbox" checked class="toggle-input" data-shield-opt="trackers" />
+                      </label>
+                      <label class="sp-row">
+                        <div>
+                          <strong>Upgrade connections to HTTPS</strong>
+                          <span>Automatically redirects insecure HTTP requests to encrypted HTTPS.</span>
+                        </div>
+                        <input type="checkbox" checked class="toggle-input" data-shield-opt="https" />
+                      </label>
+                      <label class="sp-row">
+                        <div>
+                          <strong>Block fingerprinting</strong>
+                          <span>Randomizes canvas, audio, and hardware signals per site.</span>
+                        </div>
+                        <input type="checkbox" checked class="toggle-input" data-shield-opt="fp" />
+                      </label>
+                      <label class="sp-row">
+                        <div>
+                          <strong>Block cross-site cookies</strong>
+                          <span>Isolates ephemeral storage so sites can't follow you across tabs.</span>
+                        </div>
+                        <input type="checkbox" checked class="toggle-input" data-shield-opt="cookies" />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 3: About Onyz -->
+                <div class="bw-pane" data-pane="about">
+                  <div class="about-panel">
+                    <div class="about-top">
+                      <img src="./assets/onyz-logo-192.png" alt="" width="64" height="64" />
+                      <div>
+                        <h3>Onyz Browser</h3>
+                        <p class="mono">Version 1.0.0 · Desktop Edition (64-bit)</p>
+                        <span class="about-badge">Electron 45.8.1 · Chromium 156.0.8078.157 · EasyList + EasyPrivacy</span>
+                      </div>
+                    </div>
+                    <div class="about-grid mono">
+                      <div><span>Install Path</span><strong>%LOCALAPPDATA%\OnyzSoftware\Onyz-Browser</strong></div>
+                      <div><span>Executable</span><strong>onyz.exe (x64 PE32+)</strong></div>
+                      <div><span>Shields Engine</span><strong>@ghostery/adblocker (pre-baked)</strong></div>
+                      <div><span>Extensions</span><strong>Desktop: none · C++ fork: CWS</strong></div>
+                      <div><span>C++ Fork Source</span><strong>Brave Core 1.103.48 · Chromium 160</strong></div>
+                      <div><span>License</span><strong>MPL-2.0 (see NOTICE)</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Bento Grid -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">ENGINEERED FOR CLARITY</span>
+            <h2>Everything Brave does best.<br />Nothing you didn't ask for.</h2>
+            <p>
+              Rebranded cleanly at the source level — from visible UI strings and multi-resolution icons down to fresh
+              Windows registry keys and GUIDs.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-wide reveal">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 2.5 4 5.8v5.6c0 5 3.4 8.9 8 10.1 4.6-1.2 8-5.1 8-10.1V5.8L12 2.5Z" />
+                  <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Onyz Shields built straight in</h3>
+              <p>
+                In the ready-to-install <strong>Onyz Desktop Edition</strong>, pre-baked EasyList &amp; EasyPrivacy
+                rules (<code class="inline-code">@ghostery/adblocker</code>) block ads and trackers inside the network
+                layer, upgrade HTTP to HTTPS, send <code class="inline-code">DNT</code>/<code class="inline-code">Sec-GPC</code>,
+                and support per-site toggles. The full C++ fork ships Brave Core's native Rust Shields and fingerprinting defenses.
+              </p>
+              <div class="blocked-strip mono" aria-hidden="true">
+                <span><i class="dot-red"></i> doubleclick.net</span>
+                <span><i class="dot-red"></i> googletagmanager.com</span>
+                <span><i class="dot-red"></i> connect.facebook.net</span>
+                <span><i class="dot-red"></i> analytics.tiktok.com</span>
+                <span><i class="dot-green"></i> HTTPS upgraded</span>
+              </div>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M3 6h18M7 12h10M10 18h4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>De-bloated by default</h3>
+              <p>
+                Brave Rewards, Wallet, VPN upsells, News, and Talk are disabled cleanly in <code class="inline-code">args.onyz.gn</code>.
+                Flip any flag back to <code class="inline-code">true</code> whenever you want.
+              </p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="4" width="11" height="11" rx="2.5" />
+                  <rect x="10" y="9" width="11" height="11" rx="2.5" />
+                </svg>
+              </div>
+              <h3>100% side-by-side safe</h3>
+              <p>
+                Unique Windows App GUIDs, <code class="inline-code">OnyzHTML</code> / <code class="inline-code">OnyzPDF</code> ProgIDs,
+                sandbox SID prefix, and isolated user profile keep your existing Brave &amp; Chrome installs untouched.
+              </p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+              </div>
+              <h3>74 bespoke brand assets</h3>
+              <p>
+                Multi-resolution Windows <code class="inline-code">.ico</code>, macOS <code class="inline-code">.icns</code>,
+                Linux PNGs, Start Menu tiles, SVG mark, HTML/PDF file icons, and 1×/2× wordmarks generated from your emblem.
+              </p>
+              <div class="channel-row">
+                <figure><img src="./assets/onyz-logo-192.png" alt="Stable icon" width="44" height="44" /><figcaption>Stable</figcaption></figure>
+                <figure><img src="./assets/product_logo_128_beta.png" alt="Beta icon" width="44" height="44" /><figcaption>Beta</figcaption></figure>
+                <figure><img src="./assets/product_logo_128_dev.png" alt="Dev icon" width="44" height="44" /><figcaption>Dev</figcaption></figure>
+                <figure><img src="./assets/product_logo_128_nightly.png" alt="Nightly icon" width="44" height="44" /><figcaption>Nightly</figcaption></figure>
+              </div>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Two editions, one repo</h3>
+              <p>
+                <strong>Onyz Desktop Edition</strong> (Electron 45.8.1 / Chromium 156.0.8078.157) installs immediately
+                with multi-tab browsing, bookmarks, history, downloads, DevTools, and isolated private windows —
+                <em>Chrome Web Store extensions are not supported in the Electron edition</em>. Compile the included
+                <strong>Brave Core v1.103.48 / Chromium 160</strong> fork for Chrome Web Store extensions, Widevine DRM, and Tor.
+              </p>
+            </article>
+
+            <article class="bento-card bento-full reveal">
+              <div class="bento-full-copy">
+                <div class="bento-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="m8 9-3 3 3 3m8-6 3 3-3 3M14 5l-4 14" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h3>Safe, idempotent rebrand engine</h3>
+                <p>
+                  No reckless global find-and-replace that breaks C++ includes or GN targets. <code class="inline-code">scripts/rebrand-to-onyz.mjs</code>
+                  updates <code class="inline-code">BRANDING*</code>, <code class="inline-code">install_static</code>, <code class="inline-code">build/config.gni</code>,
+                  and XML <code class="inline-code">&lt;message&gt;</code> text nodes while keeping all <code class="inline-code">IDS_*</code> keys and
+                  <code class="inline-code">&lt;ph&gt;</code> placeholders intact.
+                </p>
+              </div>
+              <div class="bento-metrics mono">
+                <div><strong>74</strong><span>Overlay files copied</span></div>
+                <div><strong>703</strong><span>Verified v1.103 replacements</span></div>
+                <div><strong>0</strong><span>Changes on 2nd run</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proper Dark Windows Installer Showcase -->
+      <section class="section section-installer" id="installer">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">NATIVE WINDOWS 10 / 11 SETUP</span>
+            <h2>A proper dark installer,<br />worthy of the browser.</h2>
+            <p>
+              No blinding white 1998 wizard. <code class="inline-code">OnyzBrowserSetup.exe</code> is a standalone
+              64-bit Win32/DWMAPI executable with Windows&nbsp;11 rounded corners, Per-Monitor&nbsp;V2 HiDPI rendering,
+              your embedded Onyz icon, and a matching dark uninstaller.
+            </p>
+          </div>
+
+          <div class="installer-showcase reveal">
+            <div class="installer-controls">
+              <div class="step-list" role="tablist" aria-label="Installer screen previews">
+                <button class="step-btn is-active" type="button" role="tab" aria-selected="true" data-screen="welcome">
+                  <span class="step-num">01</span>
+                  <span class="step-copy">
+                    <strong>Welcome</strong>
+                    <small>Auto-detects offline ZIPs &amp; shows destination</small>
+                  </span>
+                </button>
+                <button class="step-btn" type="button" role="tab" aria-selected="false" data-screen="customize">
+                  <span class="step-num">02</span>
+                  <span class="step-copy">
+                    <strong>Customize</strong>
+                    <small>Pick folder, local ZIP &amp; Windows shortcuts</small>
+                  </span>
+                </button>
+                <button class="step-btn" type="button" role="tab" aria-selected="false" data-screen="installing">
+                  <span class="step-num">03</span>
+                  <span class="step-copy">
+                    <strong>Installing</strong>
+                    <small>Live download, SHA-256 verify &amp; safe extract</small>
+                  </span>
+                </button>
+                <button class="step-btn" type="button" role="tab" aria-selected="false" data-screen="complete">
+                  <span class="step-num">04</span>
+                  <span class="step-copy">
+                    <strong>Complete</strong>
+                    <small>Registers in Settings &amp; launches Onyz</small>
+                  </span>
+                </button>
+                <button class="step-btn" type="button" role="tab" aria-selected="false" data-screen="error">
+                  <span class="step-num">05</span>
+                  <span class="step-copy">
+                    <strong>Offline Recovery</strong>
+                    <small>Clean prompt to pick a local ZIP on 404</small>
+                  </span>
+                </button>
+                <button class="step-btn" type="button" role="tab" aria-selected="false" data-screen="uninstall">
+                  <span class="step-num">06</span>
+                  <span class="step-copy">
+                    <strong>Uninstall</strong>
+                    <small>Clean removal while keeping User Data safe</small>
+                  </span>
+                </button>
+              </div>
+
+              <div class="tour-bar">
+                <button class="btn btn-ghost btn-sm" id="playTourBtn" type="button">
+                  <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M4 2.8 13 8l-9 5.2V2.8Z" />
+                  </svg>
+                  <span id="playTourLabel">Play walkthrough</span>
+                </button>
+                <span class="tour-note">Actual 2× renders from <code class="inline-code">OnyzBrowserSetup.exe</code></span>
+              </div>
+            </div>
+
+            <div class="installer-frame-col">
+              <div class="installer-frame">
+                <img
+                  id="installerPreviewImg"
+                  src="./assets/installer/installer-welcome.png"
+                  alt="Onyz Browser dark Windows installer — Welcome screen"
+                  width="1440"
+                  height="920"
+                />
+              </div>
+              <p class="installer-caption" id="installerCaption">
+                <strong>Welcome screen:</strong> Displays your Onyz emblem pedestal, target user-profile path (no UAC admin prompt), and detects any local <code class="inline-code">OnyzBrowser-*.zip</code> placed beside the executable.
+              </p>
+
+              <ul class="spec-chips">
+                <li>Online + Offline ZIP</li>
+                <li>SHA-256 Verified</li>
+                <li>ZipSlip Protected</li>
+                <li>Per-Monitor V2 DPI</li>
+                <li>Silent CLI Flags</li>
+                <li>Bonus Dark NSIS Script</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Build & Fork Pipeline -->
+      <section class="section" id="source">
+        <div class="container">
+          <div class="source-layout reveal">
+            <div class="source-info">
+              <span class="eyebrow">MODIFIED BRAVE FORK</span>
+              <h2>Transparent build &amp;<br />release pipeline.</h2>
+              <p>
+                Upstream <code class="inline-code">brave/brave-browser</code> now holds issues, releases, and wiki pages
+                while all browser code lives in <code class="inline-code">brave/brave-core</code>. Your modified
+                <code class="inline-code">onyz-browser</code> repository pins <code class="inline-code">v1.103.48</code>
+                and automates the entire rebrand, packaging, and installer stamping workflow.
+              </p>
+
+              <div class="info-callout">
+                <div class="callout-title">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7.5" />
+                    <path d="M10 9v4.5M10 6.5h.01" stroke-linecap="round" />
+                  </svg>
+                  <strong>How the installer gets Onyz Browser</strong>
+                </div>
+                <p>
+                  <code class="inline-code">OnyzBrowserSetup.exe</code> (6.93&nbsp;MB) automatically downloads and
+                  SHA-256 verifies the live <code class="inline-code">OnyzBrowser-1.0.0-win64.zip</code> Desktop Edition
+                  (151.37&nbsp;MB, Chromium&nbsp;156 via Electron&nbsp;45.8.1, built automatically on GitHub Actions
+                  <code class="inline-code">windows-latest</code>). Want the full C++ <strong>Brave Core v1.103.48 /
+                  Chromium&nbsp;160</strong> build with Chrome Web Store extensions? Run the 4 commands on the right on a
+                  Windows workstation (16–32&nbsp;GB RAM, VS&nbsp;2022, ~120&nbsp;GB disk) and install your compiled ZIP
+                  with <code class="inline-code">--offline</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="terminal-card">
+              <div class="term-header">
+                <div class="term-tabs" role="tablist">
+                  <button class="term-tab is-active" type="button" data-code="build">Windows Build</button>
+                  <button class="term-tab" type="button" data-code="cli">Installer CLI</button>
+                  <button class="term-tab" type="button" data-code="stamp">Stamp Release URL</button>
+                </div>
+                <button class="copy-btn" type="button" id="copyCodeBtn" aria-label="Copy commands">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="5" y="5" width="8.5" height="8.5" rx="1.6" />
+                    <path d="M11 5V3.6A1.6 1.6 0 0 0 9.4 2H3.6A1.6 1.6 0 0 0 2 3.6v5.8A1.6 1.6 0 0 0 3.6 11H5" />
+                  </svg>
+                  <span id="copyCodeLabel">Copy</span>
+                </button>
+              </div>
+              <pre class="term-body mono"><code id="termCode"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Center -->
+      <section class="section section-download" id="download">
+        <div class="container">
+          <div class="download-shell reveal">
+            <div class="dl-glow" aria-hidden="true"></div>
+
+            <div class="dl-head">
+              <img src="./assets/onyz-logo-192.png" alt="Onyz Browser" width="76" height="76" class="dl-logo" />
+              <h2>Download Onyz Browser</h2>
+              <p>Version 1.0.0 · Desktop Edition (Chromium 156.0.8078.157 / Electron 45.8.1) + Brave Core 1.103.48 Source Kit</p>
+            </div>
+
+            <div class="dl-cards">
+              <!-- Primary Windows Installer -->
+              <div class="dl-card dl-card-featured">
+                <div class="dl-card-top">
+                  <span class="dl-badge">Recommended · Ready to Install · Windows x64</span>
+                  <span class="dl-size mono" data-asset-size="OnyzBrowserSetup.exe">6.93 MB</span>
+                </div>
+                <h3>OnyzBrowserSetup.exe</h3>
+                <p>
+                  Standalone native dark-mode GUI installer for Windows 10 &amp; 11 (64-bit). Automatically downloads,
+                  SHA-256 verifies, and installs <strong>Onyz Desktop Edition</strong> (<code class="inline-code">151.37 MB</code>,
+                  Chromium 156 + EasyList/EasyPrivacy Shields) with shortcuts, silent CLI flags, and uninstaller.
+                  <span class="dl-note-muted">Note: Chrome Web Store extensions are not supported in the Electron Desktop Edition.</span>
+                </p>
+                <div class="dl-actions">
+                  <a
+                    href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowserSetup.exe"
+                    class="btn btn-primary"
+                    data-download-trigger="installer"
+                    data-asset="OnyzBrowserSetup.exe"
+                  >
+                    <svg class="icon-win" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M1 2.5 7.4 1.6v6H1v-5.1Zm7.6-1.1L15 .5v7.1H8.6V1.4ZM1 8.8h6.4v6L1 13.9V8.8Zm7.6 0H15v7.1l-6.4-.9V8.8Z" />
+                    </svg>
+                    <span>Download Installer (.exe)</span>
+                  </a>
+                  <a
+                    href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowserSetup.exe.sha256"
+                    class="btn btn-ghost btn-sm"
+                    data-asset="OnyzBrowserSetup.exe.sha256"
+                  >.sha256</a>
+                </div>
+                <div class="hash-row">
+                  <span class="hash-label">SHA-256</span>
+                  <code class="mono hash-val" title="31c88d92b0647bd6ab5490120e4db5495513ec5bb544140b98f6f6fe8eb5205a">
+                    31c88d92b0647bd6ab549012...98f6f6fe8eb5205a
+                  </code>
+                  <button
+                    class="hash-copy"
+                    type="button"
+                    data-copy="31c88d92b0647bd6ab5490120e4db5495513ec5bb544140b98f6f6fe8eb5205a"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offline Desktop Archive -->
+              <div class="dl-card">
+                <div class="dl-card-top">
+                  <span class="dl-badge dl-badge-muted">Offline / Portable · Windows x64</span>
+                  <span class="dl-size mono" data-asset-size="OnyzBrowser-1.0.0-win64.zip">151.37 MB</span>
+                </div>
+                <h3>OnyzBrowser-1.0.0-win64.zip</h3>
+                <p>
+                  Complete compiled <strong>Onyz Desktop Edition</strong> (<code class="inline-code">onyz.exe</code> at ZIP
+                  root, Electron 45.8.1 / Chromium 156.0.8078.157, pre-baked EasyList + EasyPrivacy engine). Extract and run,
+                  or pass to <code class="inline-code">OnyzBrowserSetup.exe --offline</code>.
+                </p>
+                <div class="dl-actions">
+                  <a
+                    href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowser-1.0.0-win64.zip"
+                    class="btn btn-ghost"
+                    data-download-trigger="offline"
+                    data-asset="OnyzBrowser-1.0.0-win64.zip"
+                  >
+                    <span>Download Browser ZIP</span>
+                  </a>
+                  <a
+                    href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowser-1.0.0-win64.zip.sha256"
+                    class="btn btn-ghost btn-sm"
+                    data-asset="OnyzBrowser-1.0.0-win64.zip.sha256"
+                  >.sha256</a>
+                </div>
+                <div class="hash-row">
+                  <span class="hash-label">SHA-256</span>
+                  <code class="mono hash-val" title="32011702b6a260531ba53b2d549d4152f66293bede85a60fd5825cea2e94a681">
+                    32011702b6a260531ba53b2d...d5825cea2e94a681
+                  </code>
+                  <button
+                    class="hash-copy"
+                    type="button"
+                    data-copy="32011702b6a260531ba53b2d549d4152f66293bede85a60fd5825cea2e94a681"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Source & Rebrand Kit -->
+              <div class="dl-card">
+                <div class="dl-card-top">
+                  <span class="dl-badge dl-badge-muted">Full Repo &amp; Brave Core Fork</span>
+                  <span class="dl-size mono" data-asset-size="Onyz-Browser-Source-Kit.zip">7.81 MB</span>
+                </div>
+                <h3>Onyz-Browser-Source-Kit.zip</h3>
+                <p>
+                  Complete <code class="inline-code">onyz-browser</code> repository: <code class="inline-code">desktop-app/</code>
+                  source + unit tests, <code class="inline-code">brave-core</code> v1.103.48 overlay (74 files),
+                  <code class="inline-code">rebrand-to-onyz.mjs</code>, Go dark installer source, NSIS script, and GitHub Actions.
+                </p>
+                <div class="dl-actions">
+                  <a
+                    href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/Onyz-Browser-Source-Kit.zip"
+                    class="btn btn-ghost"
+                    data-download-trigger="source"
+                    data-asset="Onyz-Browser-Source-Kit.zip"
+                  >
+                    <span>Download Source Kit (.zip)</span>
+                  </a>
+                  <a
+                    href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/Onyz-Browser-Source-Kit.zip.sha256"
+                    class="btn btn-ghost btn-sm"
+                    data-asset="Onyz-Browser-Source-Kit.zip.sha256"
+                  >.sha256</a>
+                </div>
+                <div class="hash-row">
+                  <span class="hash-label">SHA-256</span>
+                  <code class="mono hash-val" title="f15960474ec14e0966c123ad2e30848ff86f23c57351436ef8322bd852323a52">
+                    f15960474ec14e0966c123ad...f8322bd852323a52
+                  </code>
+                  <button
+                    class="hash-copy"
+                    type="button"
+                    data-copy="f15960474ec14e0966c123ad2e30848ff86f23c57351436ef8322bd852323a52"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dl-foot-strip">
+              <a href="https://github.com/OnyzStudio/onyz-browser/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="dl-gh-link" id="releaseNotesLink">
+                <strong>GitHub Release v1.0.0 &nearr;</strong>
+              </a>
+              <span aria-hidden="true">·</span>
+              <span><strong>SHA256SUMS:</strong> <a href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/SHA256SUMS.txt" class="dl-gh-link" data-asset="SHA256SUMS.txt">SHA256SUMS.txt</a></span>
+              <span aria-hidden="true">·</span>
+              <span><strong>Also included:</strong> Dark NSIS offline script (<code class="inline-code">installer/nsis/onyz-setup.nsi</code>)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/onyz-logo-64.png" alt="Onyz Browser" width="24" height="24" />
+          <span><strong>Onyz Browser</strong> · MPL-2.0 Open Source</span>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#installer">Dark Installer</a>
+          <a href="#source">Build Pipeline</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/OnyzStudio/onyz-browser" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/OnyzStudio/onyz-browser/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/SHA256SUMS.txt" data-asset="SHA256SUMS.txt">Checksums</a>
+        </div>
+        <p class="footer-legal">
+          © 2026 Onyz Studio. Desktop Edition powered by Electron 45.8.1 &amp; Chromium 156.0.8078.157; full C++ fork derived from Brave Browser (v1.103.48) &amp; Chromium 160. Not affiliated with Brave Software, Inc.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Download Toast -->
+    <div class="toast" id="downloadToast" role="status" aria-live="polite" hidden>
+      <img src="./assets/onyz-logo-64.png" alt="" width="28" height="28" />
+      <div class="toast-body">
+        <strong id="toastTitle">Downloading OnyzBrowserSetup.exe</strong>
+        <span id="toastSub">Run on Windows 10/11 (x64). Unsigned builds may show SmartScreen &rarr; More info &rarr; Run anyway.</span>
+      </div>
+      <button class="toast-close" id="toastClose" type="button" aria-label="Dismiss notification">&times;</button>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
