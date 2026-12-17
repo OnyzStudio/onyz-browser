@@ -1,0 +1,68 @@
+name: Build Onyz Browser (Windows x64)
+
+# Note: Compiling Chromium/brave-core requires a large runner (16+ vCPU, 32+ GB RAM,
+# 150+ GB disk), such as a self-hosted Windows runner or GitHub Larger Runner.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+      include_translations:
+        description: "Also rebrand localized .xtb strings"
+        type: boolean
+        default: true
+
+jobs:
+  build-win64:
+    runs-on: [self-hosted, windows, x64]
+    timeout-minutes: 480
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Configure Git for Chromium long paths
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+
+      - name: Init brave-core & sync Chromium
+        shell: pwsh
+        run: npm run onyz:init
+
+      - name: Apply Onyz Browser rebrand overlay
+        shell: pwsh
+        run: |
+          if ("${{ inputs.include_translations }}" -eq "true") {
+            npm run onyz:rebrand:all-locales
+          } else {
+            npm run onyz:rebrand
+          }
+
+      - name: Build Windows x64 Release
+        shell: pwsh
+        working-directory: workspace/src/brave
+        run: pnpm run build -- Release --target_arch=x64
+
+      - name: Package ZIP & stamp dark Windows installer
+        shell: pwsh
+        run: |
+          $url = "https://github.com/${{ github.repository }}/releases/download/${{ inputs.release_tag }}"
+          .\scripts\package-release.ps1 -OutDir .\workspace\src\out\Release -DownloadBaseUrl $url
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: Onyz Browser ${{ inputs.release_tag }}
+          files: |
+            releases/OnyzBrowser-*.zip
+            releases/OnyzBrowserSetup.exe
+            releases/SHA256SUMS.txt

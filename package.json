@@ -1,0 +1,28 @@
+{
+  "name": "onyz-browser",
+  "version": "1.0.0",
+  "description": "Onyz Browser — fast, private, obsidian-dark desktop browser forked from Brave (v1.103.48 / Chromium 160)",
+  "private": true,
+  "type": "module",
+  "homepage": "https://onyzstudio.github.io/onyz-browser",
+  "bugs": {
+    "url": "https://github.com/OnyzStudio/onyz-browser/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OnyzStudio/onyz-browser.git"
+  },
+  "license": "MPL-2.0",
+  "author": {
+    "name": "Onyz Software <OnyzStudio@users.noreply.github.com>"
+  },
+  "scripts": {
+    "onyz:assets": "python3 scripts/generate-assets.py",
+    "onyz:init": "node scripts/init-core.mjs",
+    "onyz:rebrand": "node scripts/rebrand-to-onyz.mjs --write-args",
+    "onyz:rebrand:all-locales": "node scripts/rebrand-to-onyz.mjs --with-translations --write-args",
+    "onyz:rebrand:dry-run": "node scripts/rebrand-to-onyz.mjs --dry-run",
+    "onyz:installer": "bash installer/windows-dark/build.sh",
+    "onyz:installer:test": "cd installer/windows-dark && go test ./... && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go vet ./..."
+  }
+}

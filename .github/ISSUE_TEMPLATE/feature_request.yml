@@ -1,0 +1,10 @@
+name: Feature Request
+description: Suggest an improvement for Onyz Browser or its Windows installer
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+    validations:
+      required: true

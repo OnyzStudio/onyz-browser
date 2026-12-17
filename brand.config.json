@@ -1,0 +1,109 @@
+{
+  "brand": {
+    "name": "Onyz Browser",
+    "shortName": "Onyz",
+    "slug": "onyz-browser",
+    "companyFullName": "Onyz Software, Inc.",
+    "companyShortName": "Onyz Software",
+    "companyPathName": "OnyzSoftware",
+    "productPathName": "Onyz-Browser",
+    "installerFullName": "Onyz Installer",
+    "installerShortName": "Onyz Installer",
+    "executableName": "onyz",
+    "urlScheme": "onyz",
+    "progIdPrefix": "Onyz",
+    "macBundleId": "com.onyzbrowser.Onyz",
+    "macCreatorCode": "On26",
+    "copyright": "Copyright 2026 Onyz Software. Based on Brave Browser (MPL-2.0) and Chromium.",
+    "version": "1.0.0",
+    "upstreamBraveVersion": "1.103.48",
+    "upstreamChromiumVersion": "160.0.8195.60",
+    "websiteUrl": "https://onyzstudio.github.io/onyz-browser",
+    "repositoryUrl": "https://github.com/OnyzStudio/onyz-browser",
+    "issuesUrl": "https://github.com/OnyzStudio/onyz-browser/issues",
+    "releasesApiUrl": "https://api.github.com/repos/OnyzStudio/onyz-browser/releases/latest",
+    "windowsArchiveUrl": "https://github.com/OnyzStudio/onyz-browser/releases/download/v1.0.0/OnyzBrowser-1.0.0-win64.zip",
+    "supportEmail": "OnyzStudio@users.noreply.github.com",
+    "socialHandle": "@onyzbrowser"
+  },
+  "palette": {
+    "void": "#090A0F",
+    "obsidian": "#12141B",
+    "surface": "#1A1C24",
+    "border": "#2A2D3A",
+    "ember": "#FF683B",
+    "magenta": "#E03E7D",
+    "violet": "#7B3FE4",
+    "textPrimary": "#F4F6FB",
+    "textMuted": "#98A0B5"
+  },
+  "features": {
+    "rebrandShieldsName": "Onyz Shields",
+    "rebrandWalletName": "Onyz Wallet",
+    "rebrandAiName": "Onyz AI",
+    "rebrandVpnName": "Onyz VPN",
+    "rebrandNewsName": "Onyz News",
+    "rebrandRewardsName": "Onyz Rewards",
+    "rebrandSyncName": "Onyz Sync",
+    "rebrandSearchName": "Onyz Search",
+    "defaultDarkTheme": true,
+    "enableBraveRewards": false,
+    "enableBraveWallet": false,
+    "enableBraveVpn": false,
+    "enableAiChat": true,
+    "enableBraveNews": false,
+    "enableTor": true,
+    "enableWidevine": true,
+    "disableP3ATelemetry": true
+  },
+  "windows": {
+    "sandboxSidPrefixBase": "S-1-15-2-2849104211-1623910482-3410293847-918273645-2198374651-764512389",
+    "channels": {
+      "stable": {
+        "displayName": "Onyz",
+        "suffix": "",
+        "appGuid": "{8EE9C8EF-2A01-42D0-B724-07A41C4528AC}",
+        "activeSetupGuid": "{8EE9C8EF-2A01-42D0-B724-07A41C4528AC}",
+        "toastActivatorClsid": "{0x64eed8d7, 0x8dd4, 0x4488, {0xa3, 0xa4, 0xb1, 0xe1, 0x7d, 0xf6, 0x8e, 0x54}}",
+        "elevatorClsid": "{0x3f856fc6, 0xc15f, 0x4595, {0x9c, 0x23, 0x24, 0x77, 0x32, 0xd2, 0xdd, 0x4e}}",
+        "elevatorIid": "{0xa1486942, 0x13c3, 0x49f7, {0xb3, 0xd6, 0x00, 0xf6, 0xbc, 0x54, 0xfb, 0xab}}"
+      },
+      "beta": {
+        "displayName": "Onyz Beta",
+        "suffix": "-Beta",
+        "appGuid": "{06D1986F-ED14-4655-A71C-6E6D29CDB98F}",
+        "activeSetupGuid": "{06D1986F-ED14-4655-A71C-6E6D29CDB98F}",
+        "toastActivatorClsid": "{0x65edb7be, 0x76ec, 0x4c4e, {0xb0, 0xc4, 0x20, 0x86, 0x5e, 0x30, 0x47, 0xab}}",
+        "elevatorClsid": "{0x30a25b1c, 0x025c, 0x42c9, {0x98, 0x4a, 0xd6, 0x1f, 0x04, 0x78, 0xac, 0x46}}",
+        "elevatorIid": "{0xbc958fa6, 0xd4de, 0x43c3, {0x93, 0x92, 0xec, 0xbc, 0xb9, 0x62, 0x87, 0xfa}}"
+      },
+      "dev": {
+        "displayName": "Onyz Dev",
+        "suffix": "-Dev",
+        "appGuid": "{351F4D53-3818-4E73-9978-7F4FF90C4FC9}",
+        "activeSetupGuid": "{351F4D53-3818-4E73-9978-7F4FF90C4FC9}",
+        "toastActivatorClsid": "{0x6c4b6f84, 0xb76f, 0x453a, {0x85, 0x8c, 0x5e, 0xe0, 0xc6, 0xa5, 0x65, 0x3a}}",
+        "elevatorClsid": "{0x87bc590f, 0xbcf8, 0x41d7, {0xbf, 0x35, 0xbc, 0x9b, 0xf2, 0x79, 0xcf, 0x06}}",
+        "elevatorIid": "{0xf1884432, 0x2c07, 0x41ba, {0xb4, 0xdf, 0x1e, 0x27, 0x9c, 0x9c, 0x19, 0xc1}}"
+      },
+      "nightly": {
+        "displayName": "Onyz Nightly",
+        "suffix": "-Nightly",
+        "appGuid": "{9CEEA55C-EFA8-40EA-9279-88661FF21986}",
+        "activeSetupGuid": "{9CEEA55C-EFA8-40EA-9279-88661FF21986}",
+        "toastActivatorClsid": "{0xd60f87e2, 0x3664, 0x4509, {0xab, 0x8f, 0xe7, 0xca, 0x92, 0x7a, 0xa6, 0xef}}",
+        "elevatorClsid": "{0xb83381a5, 0xa26e, 0x4b28, {0xb6, 0x13, 0x6e, 0xb6, 0xcd, 0x92, 0x5f, 0x61}}",
+        "elevatorIid": "{0x72e5a155, 0x356d, 0x49ce, {0xa7, 0xcb, 0x1e, 0x67, 0x2b, 0x55, 0x90, 0x28}}"
+      },
+      "development": {
+        "displayName": "Onyz Development",
+        "suffix": "-Development",
+        "appGuid": "{CEB3657C-73E6-4FC0-BA0D-8D952BF41FE6}",
+        "activeSetupGuid": "{CEB3657C-73E6-4FC0-BA0D-8D952BF41FE6}",
+        "toastActivatorClsid": "{0x144c6feb, 0x616d, 0x44d0, {0xb5, 0x36, 0x2d, 0x0d, 0xb4, 0x1a, 0x8a, 0x91}}",
+        "elevatorClsid": "{0x8dda55b5, 0x65c8, 0x4b74, {0x8a, 0x8a, 0x71, 0x7c, 0x7c, 0x33, 0x9a, 0xc1}}",
+        "elevatorIid": "{0x6c445d64, 0xb5fa, 0x47fc, {0xb0, 0xa3, 0x3d, 0x66, 0xe5, 0x7b, 0xed, 0x0a}}"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+name: Verify Branding & Dark Installer
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate brand.config.json & required branding overlay files
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            const cfg = JSON.parse(fs.readFileSync('brand.config.json', 'utf8'));
+            console.log('Brand:', cfg.brand.name, cfg.brand.version, 'Upstream:', cfg.brand.upstreamBraveVersion);
+            for (const f of [
+              'branding/app/theme/brave/BRANDING',
+              'branding/app/theme/brave/win/brave.ico',
+              'branding/app/theme/brave/win/tiles/Logo.png',
+              'branding/app/theme/brave/product_logo_256.png',
+              'branding/args.onyz.gn'
+            ]) {
+              if (!fs.existsSync(f)) throw new Error('Missing ' + f);
+            }
+          "
+      - name: Test & cross-compile Windows dark installer
+        run: |
+          npm run onyz:installer:test
+          npm run onyz:installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onyz-dark-installer-win64
+          path: releases/OnyzBrowserSetup.exe*

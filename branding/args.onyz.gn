@@ -1,0 +1,34 @@
+# Onyz Browser — Verified GN build arguments for brave-core v1.103.48 (Chromium 160)
+# Target: Windows x64 Release (non-signed, standalone — packaged with Onyz dark installer)
+
+target_os = "win"
+target_cpu = "x64"
+is_debug = false
+is_component_build = false
+is_official_build = true
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+should_generate_symbols = false
+
+# Output binary / packaging identity (from //brave/build/config.gni)
+brave_product_name = "onyz"
+brave_exe = "onyz.exe"
+brave_channel = ""
+skip_signing = true
+build_omaha = false
+
+# Clean, focused Onyz Browser experience (toggle any flag to true if desired)
+enable_brave_rewards = false
+enable_brave_wallet = false
+enable_brave_vpn_v1 = false
+enable_brave_vpn_v2 = false
+enable_brave_news = false
+enable_brave_talk = false
+enable_ai_chat = true
+enable_tor = true
+
+# Media & standards
+enable_widevine = true
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"

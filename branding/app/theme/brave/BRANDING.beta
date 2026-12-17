@@ -1,0 +1,10 @@
+COMPANY_FULLNAME=Onyz Software, Inc.
+COMPANY_SHORTNAME=Onyz Software
+PRODUCT_FULLNAME=Onyz Browser Beta
+PRODUCT_SHORTNAME=Onyz Beta
+PRODUCT_INSTALLER_FULLNAME=Onyz Installer
+PRODUCT_INSTALLER_SHORTNAME=Onyz Installer
+COPYRIGHT=Copyright 2026 Onyz Software. All rights reserved.
+MAC_BUNDLE_ID=com.onyzbrowser.Onyz.beta
+MAC_CREATOR_CODE=On26
+MAC_TEAM_ID=

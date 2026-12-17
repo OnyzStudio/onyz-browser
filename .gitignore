@@ -1,0 +1,12 @@
+node_modules/
+workspace/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+releases/*.zip
+releases/*.exe
+releases/*.sha256
+releases/SHA256SUMS.txt
+releases/stage-*/
+installer/windows-dark/preview-*/

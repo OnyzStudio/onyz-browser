@@ -1,0 +1,17 @@
+Onyz Browser
+Copyright 2026 Onyz Software.
+
+Onyz Browser is a rebranded fork derived from Brave Browser and brave-core
+(https://github.com/brave/brave-browser, https://github.com/brave/brave-core),
+licensed under the Mozilla Public License Version 2.0 (see LICENSE).
+
+Brave Browser incorporates code from the Chromium project
+(https://www.chromium.org/), licensed under BSD-style and other open-source licenses.
+
+"Brave" and the Brave lion logo are trademarks of Brave Software, Inc.
+Onyz Browser is an independent fork and is not affiliated with or endorsed by
+Brave Software, Inc. All Brave trademarks, icons, and branding assets have been
+replaced with Onyz Browser assets and independent Windows identifiers (GUIDs,
+ProgIDs, registry paths, and user-data directories) for clean side-by-side use.
+
+Bundled installer fonts (Inter, Space Grotesk) are licensed under the SIL Open Font License 1.1.
