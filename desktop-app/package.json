@@ -1,0 +1,66 @@
+{
+  "name": "onyz-browser-desktop",
+  "version": "1.0.0",
+  "description": "Onyz Browser — fast, private, obsidian-dark Chromium desktop browser with Onyz Shields",
+  "type": "commonjs",
+  "main": "main.js",
+  "author": "Onyz Studio",
+  "license": "MPL-2.0",
+  "scripts": {
+    "start": "electron .",
+    "fetch-filters": "node scripts/fetch-filters.js",
+    "test": "node --test tests/*.test.js",
+    "pack:win": "npm run fetch-filters && electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "@ghostery/adblocker": "2.20.3"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.onyzstudio.onyzbrowser",
+    "productName": "Onyz Browser",
+    "executableName": "onyz",
+    "copyright": "Copyright 2026 Onyz Studio (MPL-2.0)",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "store.js",
+      "shields.js",
+      "url-utils.js",
+      "resources/fallback-domains.json",
+      "resources/icon.ico",
+      "ui/**/*",
+      "package.json",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/.cache"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/shields-engine.bin",
+        "to": "shields-engine.bin"
+      },
+      {
+        "from": "resources/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "resources/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "signAndEditExecutable": true
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

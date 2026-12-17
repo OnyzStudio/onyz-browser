@@ -10,3 +10,6 @@ releases/*.sha256
 releases/SHA256SUMS.txt
 releases/stage-*/
 installer/windows-dark/preview-*/
+desktop-app/dist/
+desktop-app/resources/shields-engine.bin
+

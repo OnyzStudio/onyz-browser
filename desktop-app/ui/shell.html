@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onyz Browser</title>
+    <link rel="stylesheet" href="./shell.css" />
+  </head>
+  <body>
+    <!-- Top Chrome (Tab Strip + Navigation Toolbar + Optional Bookmarks + Find Bar) -->
+    <header class="chrome-top" id="chromeTop">
+      <div class="tabbar" id="tabbar">
+        <div class="tabbar-brand" id="brandBadge" title="Onyz Browser">
+          <img src="./assets/onyz-logo-64.png" alt="Onyz" width="18" height="18" />
+          <span class="private-pill" id="privatePill" hidden>PRIVATE</span>
+        </div>
+
+        <div class="tabs-scroll" id="tabsScroll" role="tablist" aria-label="Browser tabs"></div>
+
+        <button class="icon-btn new-tab-btn" id="newTabBtn" type="button" title="New Tab (Ctrl+T)" aria-label="New Tab">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M8 3.2v9.6M3.2 8h9.6" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="tabbar-spacer" id="tabbarSpacer"></div>
+
+        <div class="win-controls">
+          <button class="wc-btn" id="winMin" type="button" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.2" /></svg>
+          </button>
+          <button class="wc-btn" id="winMax" type="button" title="Maximize" aria-label="Maximize">
+            <svg viewBox="0 0 12 12" id="winMaxIcon"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+          </button>
+          <button class="wc-btn wc-close" id="winClose" type="button" title="Close" aria-label="Close">
+            <svg viewBox="0 0 12 12"><path d="m2.5 2.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="nav-group">
+          <button class="icon-btn" id="btnBack" type="button" title="Back (Alt+Left)" disabled aria-label="Back">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M10.2 3.2 5.4 8l4.8 4.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnForward" type="button" title="Forward (Alt+Right)" disabled aria-label="Forward">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M5.8 3.2 10.6 8l-4.8 4.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnReload" type="button" title="Reload (Ctrl+R)" aria-label="Reload">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" id="reloadIcon">
+              <path d="M13 8a5 5 0 1 1-1.35-3.42M13 2.8v2.4h-2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnHome" type="button" title="New Tab" aria-label="Home">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55">
+              <path d="M2.5 7.4 8 2.8l5.5 4.6v5.3a.8.8 0 0 1-.8.8H3.3a.8.8 0 0 1-.8-.8V7.4Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <form class="omnibox" id="omniboxForm">
+          <span class="omni-lock" id="omniLock" title="Connection security">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55">
+              <rect x="3.5" y="7" width="9" height="6.5" rx="1.6" />
+              <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="omniboxInput"
+            placeholder="Search privately or enter website address..."
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Address bar"
+          />
+          <button class="omni-btn" id="btnBookmark" type="button" title="Bookmark this page (Ctrl+D)" aria-label="Bookmark">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="m8 2.1 1.75 3.55 3.92.57-2.84 2.76.67 3.9L8 11.04l-3.5 1.84.67-3.9L2.33 6.22l3.92-.57L8 2.1Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="tool-actions">
+          <button class="shields-btn is-up" id="btnShields" type="button" title="Onyz Shields">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M8 1.6 2.8 3.8v3.7c0 3.2 2.2 5.7 5.2 6.5 3-.8 5.2-3.3 5.2-6.5V3.8L8 1.6Z" />
+            </svg>
+            <span class="shields-badge" id="shieldsBadge">0</span>
+          </button>
+          <button class="icon-btn" id="btnDownloads" type="button" title="Downloads (Ctrl+J)" aria-label="Downloads">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M8 2.5v7.5m0 0-2.8-2.8M8 10l2.8-2.8M2.8 12.8h10.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnMenu" type="button" title="Menu" aria-label="Menu">
+            <svg viewBox="0 0 16 16" fill="currentColor">
+              <circle cx="8" cy="3.5" r="1.2" />
+              <circle cx="8" cy="8" r="1.2" />
+              <circle cx="8" cy="12.5" r="1.2" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="load-bar" id="loadBar" hidden></div>
+      </div>
+
+      <div class="bookmarks-bar" id="bookmarksBar" hidden></div>
+
+      <div class="find-bar" id="findBar" hidden>
+        <input type="text" id="findInput" placeholder="Find in page..." autocomplete="off" />
+        <span class="find-count" id="findCount">0 / 0</span>
+        <button class="icon-btn icon-xs" id="findPrev" type="button" title="Previous">↑</button>
+        <button class="icon-btn icon-xs" id="findNext" type="button" title="Next">↓</button>
+        <button class="icon-btn icon-xs" id="findClose" type="button" title="Close (Esc)">✕</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace (Internal Pages + Right Side Panel) -->
+    <div class="workspace">
+      <main class="internal-stage" id="internalStage"></main>
+
+      <!-- Sleek Right Side Panel (Shields or Menu — shrinks WebContentsView cleanly with zero overlap bugs) -->
+      <aside class="side-panel" id="sidePanel" hidden></aside>
+    </div>
+
+    <!-- Bottom Download Shelf -->
+    <footer class="download-shelf" id="downloadShelf" hidden></footer>
+
+    <!-- Add Speed Dial Modal (only shown over internal New Tab page) -->
+    <div class="modal-backdrop" id="dialModal" hidden>
+      <form class="modal-card" id="dialForm">
+        <h3>Add shortcut</h3>
+        <label>
+          <span>Name</span>
+          <input type="text" id="dialTitle" required maxlength="32" placeholder="e.g. GitHub" />
+        </label>
+        <label>
+          <span>URL</span>
+          <input type="text" id="dialUrl" required placeholder="https://github.com" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="dialCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="./shell.js"></script>
+  </body>
+</html>

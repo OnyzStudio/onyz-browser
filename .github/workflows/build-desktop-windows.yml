@@ -1,0 +1,179 @@
+name: Build Onyz Desktop (Windows x64)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "desktop-app/**"
+      - ".github/workflows/build-desktop-windows.yml"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing GitHub Release tag to attach the ZIP to (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+      upload_to_release:
+        description: "Upload OnyzBrowser-<ver>-win64.zip to the GitHub Release"
+        type: boolean
+        default: true
+
+jobs:
+  build-desktop-win64:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install desktop app dependencies
+        working-directory: desktop-app
+        shell: pwsh
+        run: npm install --no-audit --no-fund
+
+      - name: Run syntax checks & unit tests
+        working-directory: desktop-app
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $files = @()
+          $files += Get-ChildItem -Path . -Filter *.js
+          $files += Get-ChildItem -Path scripts,ui,tests -Filter *.js
+          foreach ($f in $files) {
+            node --check $f.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Fetch prebuilt EasyList + EasyPrivacy Shields engine
+        working-directory: desktop-app
+        shell: pwsh
+        run: |
+          npm run fetch-filters
+          Get-Item resources\shields-engine.bin | Select-Object Name, Length
+
+      - name: Package unpacked Windows x64 Electron binary
+        working-directory: desktop-app
+        shell: pwsh
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win dir --x64
+
+      - name: Verify unpacked layout & create root-level release ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $pkg = Get-Content -Raw desktop-app\package.json | ConvertFrom-Json
+          $ver = $pkg.version
+          $tag = if ("${{ inputs.release_tag }}" -ne "") { "${{ inputs.release_tag }}" } else { "v$ver" }
+          $unpacked = Resolve-Path "desktop-app\dist\win-unpacked"
+
+          foreach ($req in @("onyz.exe", "resources\app.asar", "resources\shields-engine.bin", "resources\icon.ico")) {
+            $p = Join-Path $unpacked $req
+            if (-not (Test-Path $p)) {
+              throw "Missing required packaged file: $req"
+            }
+          }
+
+          $chromeVer = ""
+          $verFile = Join-Path $unpacked "version"
+          if (Test-Path $verFile) {
+            $chromeVer = (Get-Content -Raw $verFile).Trim()
+          }
+          $dllChrome = (Get-Item (Join-Path $unpacked "onyz.exe")).VersionInfo.FileVersion
+          Write-Host "Electron/Onyz exe FileVersion: $dllChrome | version file: $chromeVer"
+          # Read Chromium version bundled inside installed Electron
+          $chromiumVer = node -e "const fs=require('fs'),p=require('path'); const pkg=JSON.parse(fs.readFileSync('desktop-app/node_modules/electron/package.json','utf8')); console.log(pkg.version)"
+          $realChrome = & (Join-Path $unpacked "onyz.exe") --version 2>$null
+          Write-Host "Electron pkg: $chromiumVer | --version: $realChrome"
+
+          # Query exact Chromium version via ELECTRON_RUN_AS_NODE
+          $prev = $env:ELECTRON_RUN_AS_NODE
+          $env:ELECTRON_RUN_AS_NODE = "1"
+          $versJson = (& (Join-Path $unpacked "onyz.exe") -e "console.log(JSON.stringify({chrome:process.versions.chrome,electron:process.versions.electron,v8:process.versions.v8,node:process.versions.node}))" 2>$null | Out-String).Trim()
+          if ($null -eq $prev) { Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue } else { $env:ELECTRON_RUN_AS_NODE = $prev }
+          Write-Host "Runtime versions: $versJson"
+
+          New-Item -ItemType Directory -Force -Path releases | Out-Null
+          $zipName = "OnyzBrowser-$ver-win64.zip"
+          $zipPath = Join-Path (Resolve-Path releases) $zipName
+          if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
+
+          # Zip CONTENTS of win-unpacked so onyz.exe sits directly at ZIP root (required by OnyzBrowserSetup.exe)
+          $sevenZip = Get-Command 7z -ErrorAction SilentlyContinue
+          if (-not $sevenZip -and (Test-Path "C:\Program Files\7-Zip\7z.exe")) {
+            $sevenZip = Get-Command "C:\Program Files\7-Zip\7z.exe"
+          }
+          if ($sevenZip) {
+            Push-Location $unpacked
+            & $sevenZip.Source a -tzip -mx=7 -mmt=on $zipPath * | Out-Null
+            $rc = $LASTEXITCODE
+            Pop-Location
+            if ($rc -ne 0) { throw "7z failed with exit code $rc" }
+          } else {
+            Compress-Archive -Path (Join-Path $unpacked "*") -DestinationPath $zipPath -CompressionLevel Optimal
+          }
+
+          # Verify onyz.exe is directly at ZIP root (no nested win-unpacked/ folder)
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $za = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+          try {
+            $rootExe = $za.Entries | Where-Object { $_.FullName -eq "onyz.exe" }
+            $entryCount = $za.Entries.Count
+            if (-not $rootExe) {
+              $sample = ($za.Entries | Select-Object -First 15 -ExpandProperty FullName) -join ", "
+              throw "onyz.exe NOT found at ZIP root! First entries: $sample"
+            }
+            Write-Host "Verified ZIP root contains onyz.exe ($entryCount entries total)."
+          } finally {
+            $za.Dispose()
+          }
+
+          $size = (Get-Item $zipPath).Length
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $zipPath).Hash.ToLowerInvariant()
+          [System.IO.File]::WriteAllText("$zipPath.sha256", "$hash  $zipName`n", [System.Text.UTF8Encoding]::new($false))
+
+          Write-Host "ZIP: $zipName"
+          Write-Host "SIZE: $size bytes ($([math]::Round($size / 1MB, 2)) MB)"
+          Write-Host "SHA256: $hash"
+
+          "ZIP_NAME=$zipName" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "ZIP_SIZE=$size" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "ZIP_SHA256=$hash" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "RELEASE_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "VERSIONS_JSON=$versJson" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+          @"
+          ## Onyz Browser Desktop (Windows x64)
+          - **Archive:** ``$zipName``
+          - **Size:** ``$size`` bytes ($([math]::Round($size / 1MB, 2)) MB)
+          - **SHA-256:** ``$hash``
+          - **Runtime:** ``$versJson``
+          - **Target release tag:** ``$tag``
+          "@ | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: onyz-browser-desktop-win64
+          path: |
+            releases/OnyzBrowser-*-win64.zip
+            releases/OnyzBrowser-*-win64.zip.sha256
+          retention-days: 14
+
+      - name: Attach release ZIP to GitHub Release
+        if: ${{ github.event_name == 'push' || inputs.upload_to_release == true }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          gh release upload "$env:RELEASE_TAG" "releases\$env:ZIP_NAME" "releases\$env:ZIP_NAME.sha256" --clobber
+          Write-Host "Uploaded $env:ZIP_NAME to release $env:RELEASE_TAG"
